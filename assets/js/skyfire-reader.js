@@ -20,7 +20,7 @@
   function showImage(button) {
     closeImage();
     var figure = button.closest("figure") || button.parentElement.nextElementSibling;
-    var caption = figure ? figure.textContent.trim() : "";
+    var caption = button.dataset.imageCaption || (figure ? figure.textContent.trim() : "");
     if (!caption || caption.length > 180) caption = "策划案原始图片";
     imageDialog = document.createElement("dialog");
     imageDialog.className = "plan-lightbox";
@@ -179,6 +179,7 @@
 
   window.SkyfireReader = {
     open: open,
+    showImage: showImage,
     close: function () { if (cleanup) cleanup(); },
     closeImage: closeImage
   };

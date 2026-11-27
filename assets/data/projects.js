@@ -1,6 +1,44 @@
 // Add real screenshot paths and URLs here when project media is ready.
 window.PORTFOLIO_PROJECTS = [
   {
+    id: "ue5-quest-demo",
+    number: "03",
+    title: "Repair the Windmill | Quest Design Demo",
+    type: "Unreal Engine 5 / Individual Project",
+    detailType: "Unreal Engine 5 / Blueprint / Quest Design",
+    discipline: "Quest Design",
+    galleryPreview: true,
+    summary: "Independently designed and implemented a windmill repair main quest using Unreal Engine 5 and Blueprints, including NPC dialogue, item collection, quest turn-in, and completion feedback. Implemented quest state management, dynamic dialogue, quest tracking, and on-screen objective guidance.",
+    description: "Independently designed and implemented a multi-stage main quest about repairing a windmill using Unreal Engine 5 and Blueprints. Players obtain the quest through NPC dialogue, find and deliver lost items, and ultimately repair the windmill. The project demonstrates quest flow design, Blueprint implementation, and the development of quest guidance systems.",
+    contributions: [
+      "Built a Blueprint quest system with an Actor Component (BPC_QuestManager) to centrally manage quest state and progress.",
+      "Defined quest stages using an Enum and used SetMainQuestStage to advance the flow while refreshing the quest tracker and objective guidance.",
+      "Stored NPC dialogue in Structs and arrays, dynamically selecting lines based on NPC identity and the current quest stage.",
+      "Created a reusable BP_NPCBase for interaction detection, dynamic dialogue, and repeat conversations at different quest stages.",
+      "Built dialogue UI with Widget Blueprints (UMG), using the Player Controller to manage input modes and character movement during conversations.",
+      "Created a reusable BP_QuestItem, using an Enum to distinguish item types and Boolean variables to record pickups and check completion conditions.",
+      "Built a persistent WBP_QuestTracker that updates quest descriptions based on the current stage and item collection state.",
+      "Used BP_QuestMarker and WBP_QuestMarker for objective markers, supporting multiple targets, target names, and real-time distance calculations.",
+      "Projected target world coordinates onto the screen using Project World Location to Widget Position, with Vector2D operations for screen-edge positioning.",
+      "Combined camera orientation, direction vectors, and Dot Product calculations to determine the relative direction of off-screen targets and targets behind the camera.",
+      "Switched NPC and item markers according to quest progress, automatically hiding guidance when items are collected or the quest is completed.",
+      "Used Event Tick, Delta Seconds, and Add Local Rotation to rotate the windmill blades, controlling their rotation state through custom events."
+    ],
+    cardHighlights: ["Quest state management", "Dynamic NPC dialogue", "Item collection and delivery", "Dynamic quest guidance"],
+    highlights: ["State-driven quest flow", "Reusable NPC and item interactions", "Stage-based dynamic dialogue", "Multi-target quest tracking", "Screen-edge and rear-target guidance", "Windmill rotation and scene feedback"],
+    technologies: ["Unreal Engine 5", "Blueprint", "UMG", "Actor Component", "Enum", "Struct", "Enhanced Input", "Vector Math"],
+    images: [
+      { src: "assets/images/projects/windmill-01-npc-guidance.png", label: "Quest tracker and NPC guidance" },
+      { src: "assets/images/projects/windmill-02-npc-dialogue.png", label: "Engineer dialogue" },
+      { src: "assets/images/projects/windmill-03-offscreen-guidance.png", label: "Off-screen objective guidance" },
+      { src: "assets/images/projects/windmill-04-multiple-objectives.png", label: "Multiple quest objectives" },
+      { src: "assets/images/projects/windmill-05-item-search.png", label: "Searching for lost items" },
+      { src: "assets/images/projects/windmill-06-item-delivery.png", label: "Item delivery dialogue" },
+      { src: "assets/images/projects/windmill-07-quest-completion.png", label: "Quest completion feedback" }
+    ],
+    links: []
+  },
+  {
     id: "ue5-individual-game",
     number: "01",
     title: "Broken Throne",

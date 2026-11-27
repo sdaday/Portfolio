@@ -15,7 +15,7 @@ window.PORTFOLIO_TRANSLATIONS = {
       "about.first": "I am Dayang Sun, focused on gameplay, combat, and systems design, with technical implementation skills. When designing gameplay mechanics, I consider both the player's control experience and the connections between systems. I also use technical feasibility, implementation costs, and actual test results to continually refine my designs.",
       "projects.index": "02 / SELECTED WORK",
       "projects.title": "Featured Projects",
-      "projects.aside": "Six projects spanning gameplay, graphics, rendering, systems, and technical art.",
+      "projects.aside": "Seven projects spanning gameplay, graphics, rendering, systems, and technical art.",
       "contact.index": "03 / CONTACT",
       "contact.title": "Let us build something worth playing.",
       "contact.description": "I am currently preparing this portfolio for university review and game design opportunities.",
@@ -54,7 +54,7 @@ window.PORTFOLIO_TRANSLATIONS = {
       "about.first": "我是孙达扬，专注于游戏玩法、战斗与系统设计，同时具备技术实现能力。在设计玩法机制时，我不仅关注玩家的操作体验与系统之间的联系，也会结合技术可行性、实现成本和实际测试结果，不断完善设计方案。",
       "projects.index": "02 / 精选作品",
       "projects.title": "项目展示",
-      "projects.aside": "六个项目，涵盖玩法、图形、系统开发与技术美术。",
+      "projects.aside": "七个项目，涵盖玩法、图形、系统开发与技术美术。",
       "contact.index": "03 / 联系方式",
       "contact.title": "一起打造值得体验的游戏。",
       "contact.description": "我正在为大学评审和游戏策划相关机会整理这份作品集。",
@@ -86,6 +86,31 @@ window.PORTFOLIO_TRANSLATIONS = {
       "ImGui Chat Client": "ImGui 聊天客户端"
     },
     projects: {
+      "ue5-quest-demo": {
+        title: "修复风车｜任务策划 Demo",
+        type: "Unreal Engine 5 / 个人项目",
+        detailType: "UNREAL ENGINE 5 / BLUEPRINT / 任务策划",
+        discipline: "任务策划",
+        summary: "使用 Unreal Engine 5 和蓝图独立设计并实现了一段以修复风车为主题的主线任务，包含 NPC 对话、物品收集、任务交付和完成反馈等流程。实现了任务状态管理、动态对话、任务追踪和屏幕目标指引系统。",
+        description: "使用 Unreal Engine 5 和蓝图独立设计并实现了一段以修复风车为主题的多阶段主线任务。玩家通过与 NPC 对话获取任务，寻找并交付遗失物，最终完成风车修复。项目重点展示了任务流程设计、蓝图逻辑实现及任务引导系统的开发能力。",
+        contributions: [
+          "使用 Blueprint 搭建任务系统，通过 Actor Component（BPC_QuestManager）集中管理任务状态与进度。",
+          "使用 Enum 枚举定义任务阶段，通过 SetMainQuestStage 控制流程推进，并同步刷新任务栏与目标指引。",
+          "使用 Struct 结构体与数组存储 NPC 对话数据，根据 NPC 身份和当前任务阶段动态选择对话内容。",
+          "创建通用 NPC 蓝图 BP_NPCBase，实现交互检测、动态对话和不同任务阶段的重复对话。",
+          "使用 Widget Blueprint（UMG）制作对话界面，通过 Player Controller 管理对话期间的输入模式与角色移动控制。",
+          "创建通用任务物品蓝图 BP_QuestItem，通过枚举区分物品类型，并使用布尔变量记录拾取状态与判断完成条件。",
+          "使用 WBP_QuestTracker 制作常驻任务栏，根据任务阶段和物品收集状态实时更新任务描述。",
+          "使用 BP_QuestMarker 和 WBP_QuestMarker 实现任务目标标记，支持多目标显示、目标名称及实时距离计算。",
+          "使用 Project World Location to Widget Position 将目标世界坐标投影至屏幕，通过 Vector2D 运算实现屏幕边缘定位。",
+          "结合摄像机朝向、方向向量和 Dot Product 计算屏幕外及摄像机背后目标的相对方向。",
+          "根据任务进度动态切换 NPC 与物品标记，并在物品拾取或任务完成后自动隐藏对应指引。",
+          "使用 Event Tick、Delta Seconds 和 Add Local Rotation 实现风车叶片旋转，通过自定义事件控制旋转状态。"
+        ],
+        cardHighlights: ["任务状态管理", "NPC 动态对话", "物品收集与交付", "动态任务指引"],
+        highlights: ["状态驱动的任务流程", "可复用的 NPC 与物品交互", "分阶段动态对话", "多目标任务追踪", "屏幕边缘与背后方向指引", "风车旋转与场景反馈"],
+        images: ["任务追踪与 NPC 指引", "工程师对话", "屏幕外目标指引", "多目标任务标记", "寻找遗失物", "物品交付对话", "任务完成反馈"]
+      },
       "ue5-individual-game": {
         title: "Broken Throne",
         type: "Unreal Engine 5 / 个人项目",

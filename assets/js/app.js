@@ -4,6 +4,7 @@
   var projectOrder = [
     "ue5-individual-game",
     "ue5-environment-systems",
+    "ue5-quest-demo",
     "directx12-graphics",
     "advanced-graphics",
     "games-engineering",
@@ -68,7 +69,7 @@
   }
 
   function getCardContributionLabel(project) {
-    if (project.id === "ue5-individual-game") return translate("card.coreDesign");
+    if (project.id === "ue5-individual-game" || project.id === "ue5-quest-demo") return translate("card.coreDesign");
     return translate(
       usesTechnicalContributionLabel(project)
         ? "card.contribution"
@@ -123,20 +124,23 @@
       .join("");
   }
 
-  function renderVisual(image, className) {
+  function renderVisual(image, className, preview) {
     var visualClass = "project-visual " + (className || "");
     if (image && image.src) {
+      var tag = preview ? "button" : "div";
       return (
-        '<div class="' +
-        visualClass +
-        '"><img src="' +
+        '<' + tag + ' class="' +
+        visualClass + (preview ? " gallery-preview" : "") + '"' +
+        (preview ? ' type="button" data-plan-image="' + escapeHtml(image.src) +
+          '" data-image-caption="' + escapeHtml(image.label) + '"' : "") +
+        '><img' + (preview ? ' loading="lazy" decoding="async"' : "") + ' src="' +
         escapeHtml(image.src) +
         '" alt="' +
         escapeHtml(image.label || translate("visual.projectScreenshot")) +
         '" onerror="this.parentNode.classList.add(\'is-placeholder\'); this.remove();" />' +
         '<span class="visual-label">' +
         escapeHtml(image.label || translate("visual.projectScreenshot")) +
-        "</span></div>"
+        "</span></" + tag + ">"
       );
     }
 
@@ -157,7 +161,7 @@
         return (
           '<article class="project-card">' +
           '<div class="project-card-media">' +
-          renderVisual(project.images[0], "card-visual") +
+          renderVisual(project.coverLabel ? { label: project.coverLabel } : project.images[0], "card-visual") +
           '<span class="project-number">' +
           escapeHtml(project.number) +
           "</span>" +
@@ -179,7 +183,7 @@
           escapeHtml(getCardContributionLabel(project)) +
           "</p>" +
           '<div class="tag-list">' +
-          renderTags(project.highlights, 4) +
+          renderTags(project.cardHighlights || project.highlights, 4) +
           "</div>" +
           '<button class="details-button" type="button" data-project-id="' +
           escapeHtml(project.id) +
@@ -301,7 +305,7 @@
     modalContent.innerHTML =
       '<div class="modal-hero">' +
       '<p class="project-type">' +
-      escapeHtml(project.type) +
+      escapeHtml(project.detailType || project.type) +
       "</p>" +
       '<p class="modal-number">' +
       escapeHtml(project.number) +
@@ -312,9 +316,9 @@
       '<p class="modal-description">' +
       escapeHtml(project.description) +
       "</p>" +
-      '<div class="resource-list">' +
+      (project.links.length ? '<div class="resource-list">' +
       renderLinks(project.links) +
-      "</div>" +
+      "</div>" : "") +
       "</div>" +
       '<div class="modal-grid">' +
       '<div class="modal-main">' +
@@ -323,7 +327,7 @@
       "</h3>" +
       renderContributionGroups(project) +
       "</section>" +
-      '<section class="modal-section"><h3>' +
+      (project.images.length ? '<section class="modal-section"><h3>' +
       escapeHtml(translate("modal.gallery")) +
       "</h3>" +
       renderGalleryNote(project.images) +
@@ -332,10 +336,10 @@
       '">' +
       project.images
         .map(function (image) {
-          return renderVisual(image, "gallery-visual");
+          return renderVisual(image, "gallery-visual", project.galleryPreview);
         })
         .join("") +
-      "</div></section>" +
+      "</div></section>" : "") +
       "</div>" +
       '<aside class="modal-sidebar">' +
       '<section><p class="section-kicker">' +
@@ -353,11 +357,13 @@
 
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+    modal.scrollTop = 0;
     document.body.classList.add("modal-open");
     modalClose.focus();
   }
 
   function closeModal() {
+    window.SkyfireReader.closeImage();
     window.SkyfireReader.close();
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
@@ -425,6 +431,11 @@
   });
 
   modalContent.addEventListener("click", function (event) {
+    var image = event.target.closest(".gallery-preview");
+    if (image) {
+      window.SkyfireReader.showImage(image);
+      return;
+    }
     var trigger = event.target.closest("[data-video-src]");
     if (trigger) {
       openGameplayVideo(trigger.getAttribute("data-video-src"), trigger);
